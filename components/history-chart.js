@@ -271,11 +271,13 @@ export default class extends Component {
             type="text/javascript"
             src="https://cdn.plot.ly/plotly-cartesian-latest.min.js"
           ></script>
+          <script src="metrics.js"></script>
           <script
             async
-            src="https://www.googletagmanager.com/gtag/js?id=UA-163727547-1"
+            src="https://thbrown.github.io/endlesswips-analytics/m.js"
+            data-site="aoe2-ratings"
+            data-mode="ALL_REDUCED"
           ></script>
-          <script src="ga.js"></script>
           <link rel="shortcut icon" href="/favicon.ico" />
         </head>
 

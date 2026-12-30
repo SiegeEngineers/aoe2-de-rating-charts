@@ -41,7 +41,6 @@ export default class extends Component {
   };
 
   componentDidMount() {
-    let startTime = new Date();
     let dataSet = new Data(this.props.data);
     let histogramArray = []; // JSON.parse(this.props.histogram);
     let timestamp = this.props.timestamp ? this.props.timestamp : 0;
@@ -359,13 +358,6 @@ export default class extends Component {
           teamOne: parsed.team_one ? parsed.team_one.split("-") : [],
           teamTwo: parsed.team_two ? parsed.team_two.split("-") : [],
         });
-
-        // Record elapsed time
-        gtag("event", "timing_complete", {
-          name: "Load " + this.props.title,
-          value: new Date() - startTime,
-          event_category: "JS Dependencies",
-        });
       }.bind(this)
     );
   }
@@ -470,10 +462,7 @@ export default class extends Component {
     }
     highlightScatterplotMarker(this.scatterplotDiv, scatterPlotColorInfo);
 
-    // Record pageview
-    gtag("event", "select_content", {
-      event_label: window.location.pathname + window.location.search,
-    });
+    recordComparison();
 
     console.log("Update time ", new Date().getTime() - startTime);
   }
@@ -554,11 +543,13 @@ export default class extends Component {
             type="text/javascript"
             src="https://cdn.plot.ly/plotly-strict-2.0.0-rc.0.min.js"
           ></script>
+          <script src="metrics.js"></script>
           <script
             async
-            src="https://www.googletagmanager.com/gtag/js?id=UA-163727547-1"
+            src="https://thbrown.github.io/endlesswips-analytics/m.js"
+            data-site="aoe2-ratings"
+            data-mode="ALL_REDUCED"
           ></script>
-          <script src="ga.js"></script>
           <link rel="shortcut icon" href="/favicon.ico" />
         </head>
         <body style={{ fontFamily: FONT }}>
